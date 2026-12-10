@@ -29,3 +29,6 @@ src/resources/box/
 vendor/
 bga-windwalkers/vendor/
 bga-windwalkers-remote/
+
+# Dependances JS
+node_modules/
