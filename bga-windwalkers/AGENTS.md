@@ -144,6 +144,26 @@ composer install
 
 Couverture tres limitee. Pas de tests sur les pouvoirs, le draft, ou le scoring.
 
+### Piege: composer segfaute sur HTTP/3
+
+Toute commande Composer qui accede au reseau (`install`, `update`,
+`audit`, `diagnose`) meurt en SIGSEGV apres `Loading composer
+repositories`, sans message d'erreur. Ce n'est ni le reseau ni le
+projet: Composer 2.9 force `CURLOPT_HTTP_VERSION_3` sur tout HTTPS des
+que libcurl annonce HTTP/3, et le QUIC de la libcurl Homebrew
+(ngtcp2 + OpenSSL) plante dans `cf_ngtcp2_connect`. Backtrace dans
+`~/Library/Logs/DiagnosticReports/php-*.ips`.
+
+Contournement -- desactiver le downloader curl, Composer bascule sur
+les streams PHP:
+
+```bash
+php -d disable_functions=curl_multi_exec $(which composer) <commande>
+```
+
+Plus lent (Composer le signale), mais fonctionnel. Les commandes hors
+reseau (`./vendor/bin/phpunit`) ne sont pas concernees.
+
 ## Lint JavaScript
 
 ```bash
