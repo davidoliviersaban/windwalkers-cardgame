@@ -150,6 +150,26 @@ const Assets: { [key: string]: Asset; empty: Asset } = {
   // tour: { type: 'building', name: 'tower', icon: IconComponents.Tower, color: '#808080' }
 };
 
+// Assets qui recoivent un <pattern> SVG, indexes par `name` comme les ids
+// generes par loadImageAssetsToSvg. Derive de la meme source pour que les
+// deux ne puissent pas diverger.
+const patternAssetNames = new Set(
+  Object.values(Assets)
+    .filter((asset) => asset.img !== "")
+    .map((asset) => asset.name),
+);
+
+/**
+ * Remplissage SVG d'une tuile, calcule de facon synchrone et deterministe
+ * (identique au rendu serveur et client, donc sans risque d'hydratation).
+ */
+const hexFill = (tile: { name?: string; color?: string }): string => {
+  if (tile?.name && patternAssetNames.has(tile.name)) {
+    return `url(#pattern-image-${tile.name})`;
+  }
+  return tile?.color ?? "#eee";
+};
+
 const loadImageAssetsToSvg = (size: number) => {
   return (
     <>
@@ -182,5 +202,5 @@ const loadImageAssetsToSvg = (size: number) => {
   );
 };
 
-export { Assets, loadImageAssetsToSvg };
+export { Assets, loadImageAssetsToSvg, hexFill };
 export type { Asset };

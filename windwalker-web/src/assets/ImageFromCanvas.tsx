@@ -1,9 +1,9 @@
 const CanvasToImage = (
-    canvas: HTMLCanvasElement, 
-    type = 'image/png',
-    quality = 1
+  canvas: HTMLCanvasElement,
+  type = "image/png",
+  quality = 1,
 ): string => {
-    return canvas.toDataURL(type, quality);
-}
+  return canvas.toDataURL(type, quality);
+};
 
 export default CanvasToImage;

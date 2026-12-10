@@ -1,4 +1,4 @@
-import { Tile } from "~/models/Tile";
+import { type Tile } from "~/models/Tile";
 import { Assets } from "~/assets/assets";
 import { computeViewport, hexToPixel } from "./utilities";
 

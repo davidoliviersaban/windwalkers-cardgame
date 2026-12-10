@@ -1,6 +1,6 @@
 import { CanvasFromTiles } from "~/hex/CanvasFromTiles";
 import ImageFromCanvas from "~/assets/ImageFromCanvas";
-import { Tile } from "~/models/Tile";
+import { type Tile } from "~/models/Tile";
 import type { Asset } from "~/assets/assets";
 
 interface PrintProps {
@@ -30,12 +30,14 @@ const downloadImage = (blob: Blob, filename: string) => {
 /**
  * Exemple d'utilisation dans votre fonction Print
  */
+// selectedAsset/width/height sont acceptes par l'API mais pas encore
+// exploites: la taille d'export est fixee par SIZE.
 const Print = async ({
   title,
   grid,
-  selectedAsset,
-  width,
-  height,
+  selectedAsset: _selectedAsset,
+  width: _width,
+  height: _height,
 }: PrintProps) => {
   console.log("Printing:", title, grid);
 
