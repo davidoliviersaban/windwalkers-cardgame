@@ -20,7 +20,7 @@ export const NavBar = ({
   onPrint,
   onClear,
 }: NavBarProps) => {
-  const { zoomIn, zoomOut, zoomIndex, zoom } = useZoom();
+  const { zoomIn, zoomOut } = useZoom();
 
   return (
     <div className="mb-4">

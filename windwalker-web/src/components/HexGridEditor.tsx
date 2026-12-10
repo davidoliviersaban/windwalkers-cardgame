@@ -17,7 +17,8 @@
  * - Dynamic container sizing with ResizeObserver
  * - Import/export JSON map files
  */
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import type React from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { ToolBar } from "./ToolBar";
 import { NavBar } from "./NavBar";
 import { GridCanvas } from "./GridCanvas";

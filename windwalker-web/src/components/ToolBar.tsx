@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import { Asset, Assets as assets } from "~/assets/assets";
-import { Tile } from "~/models/Tile";
+import type React from "react";
+import { type Asset, Assets as assets } from "~/assets/assets";
 
 interface ToolBarProps {
   selectedAsset: Asset;

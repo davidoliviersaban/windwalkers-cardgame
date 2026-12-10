@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import type React from "react";
 import Hexagon from "~/hex/Hexagon";
 import { loadImageAssetsToSvg } from "~/assets/assets";
 import type { Tile } from "~/models/Tile";
