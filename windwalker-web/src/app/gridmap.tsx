@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface Tile {
   id: string;
@@ -13,12 +13,16 @@ interface GridMapProps {
   setSelectedTile: (tile: Tile) => void;
 }
 
-const GridMap: React.FC<GridMapProps> = ({ grid, selectedTile, setSelectedTile }) => {
+const GridMap: React.FC<GridMapProps> = ({
+  grid,
+  selectedTile,
+  setSelectedTile,
+}) => {
   const handleTileClick = (tile: Tile) => {
     if (selectedTile) {
-      const updatedTile: Tile = { 
-        ...tile, 
-        color: selectedTile.color 
+      const updatedTile: Tile = {
+        ...tile,
+        color: selectedTile.color,
       };
       setSelectedTile(updatedTile);
     }

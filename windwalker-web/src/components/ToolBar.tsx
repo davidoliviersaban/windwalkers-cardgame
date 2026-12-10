@@ -51,7 +51,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
             </button>
           ))}
       </div>
-      <h3 className="mb-2 mt-4 font-bold">Bâtiments</h3>
+      <h3 className="mt-4 mb-2 font-bold">Bâtiments</h3>
       <div className="flex flex-col gap-2">
         {Object.values(assets)
           .filter((asset) => asset.type === "building")
