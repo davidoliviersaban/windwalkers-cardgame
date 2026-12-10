@@ -1142,7 +1142,7 @@ class Windwalkers extends Table
 
         // Notify chapter completion with PAR info and golf term
         $parText = $parDiff == 0 ? 'PAR' : ($parDiff < 0 ? $parDiff : '+' . $parDiff);
-        $bonusText = $parBonus > 0 ? " - ${parName}! +${parBonus} pts" : '';
+        $bonusText = $parBonus > 0 ? " - {$parName}! +{$parBonus} pts" : '';
         $this->notifyAllPlayers('chapterComplete', clienttranslate('Chapter ${chapter_num} complete! ${days} days (PAR ${par}, ${par_text})${bonus_text}'), [
             'chapter_num' => $chapter,
             'days' => $chapterDays,
