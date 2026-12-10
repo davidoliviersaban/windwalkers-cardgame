@@ -1849,27 +1849,6 @@ function (dojo, declare) {
             this.sortDiceInContainer('ww_wind_dice');
         },
         
-        sortDiceInContainer: function(containerId) {
-            var container = $(containerId);
-            if (!container) return;
-            
-            var diceElements = container.querySelectorAll('.ww_dice');
-            if (diceElements.length === 0) return;
-            
-            // Convert to array and sort by value
-            var diceArray = Array.prototype.slice.call(diceElements);
-            diceArray.sort(function(a, b) {
-                var valA = parseInt(a.getAttribute('data-value')) || 0;
-                var valB = parseInt(b.getAttribute('data-value')) || 0;
-                return valA - valB;
-            });
-            
-            // Re-append in sorted order
-            diceArray.forEach(function(dice) {
-                container.appendChild(dice);
-            });
-        },
-        
         clearDice: function(type) {
             if (type === 'horde') {
                 WW_DOM.clear('ww_horde_dice');
@@ -4909,55 +4888,6 @@ function (dojo, declare) {
                 }
             } else if (badge) {
                 dojo.destroy(badge);
-            }
-        },
-        
-        /**
-         * Make challenge dice selectable (for Wanda)
-         */
-        makeChallengeDiceSelectable: function() {
-            var self = this;
-            
-            WW_DOM.forEach('#ww_wind_dice .ww_dice', function(diceEl) {
-                WW_DOM.addClass(diceEl, 'ww_dice_selectable');
-                diceEl.onclick = function(evt) {
-                    WW_DOM.stopEvent(evt);
-                    self.onSelectableDiceClick(diceEl);
-                };
-            });
-        },
-        
-        onSelectableDiceClick: function(diceEl) {
-            var mode = WW_State.getSpecialPowerMode();
-            if (!mode) {
-                // Check Uther mode
-                mode = WW_State.getUtherDiceMode();
-            }
-            if (!mode) return;
-            
-            var diceId = diceEl.id.replace('dice_', '');
-            
-            // For Wanda, only allow 1 die
-            if (mode.power_code === 'wanda_power') {
-                if (WW_DOM.hasClass(diceEl, 'ww_dice_selected')) {
-                    mode.selected_dice = [];
-                    WW_DOM.removeClass(diceEl, 'ww_dice_selected');
-                } else {
-                    // Deselect others first
-                    WW_DOM.removeClassFromAll('.ww_dice_selected', 'ww_dice_selected');
-                    mode.selected_dice = [diceId];
-                    WW_DOM.addClass(diceEl, 'ww_dice_selected');
-                }
-            } else {
-                // For Uther, allow multiple up to max
-                var idx = mode.selected_dice.indexOf(diceId);
-                if (idx >= 0) {
-                    mode.selected_dice.splice(idx, 1);
-                    WW_DOM.removeClass(diceEl, 'ww_dice_selected');
-                } else if (mode.selected_dice.length < mode.max_ignore) {
-                    mode.selected_dice.push(diceId);
-                    WW_DOM.addClass(diceEl, 'ww_dice_selected');
-                }
             }
         },
         

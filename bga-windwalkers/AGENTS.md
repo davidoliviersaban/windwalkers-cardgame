@@ -10,6 +10,7 @@ Module Board Game Arena pour Windwalkers. Jeu cooperatif 1-3 joueurs sur plateau
 - **Frontend:** JavaScript vanilla (framework BGA `ebg/core/gamegui`)
 - **CSS:** Custom properties, pas de preprocesseur
 - **Tests:** PHPUnit 9 (via Composer)
+- **Lint JS:** ESLint 10 flat config (`eslint.config.js`)
 - **Deploy:** SFTP vers BGA Studio
 
 ## Architecture PHP
@@ -81,7 +82,7 @@ Etats cles:
 
 ## Architecture JavaScript
 
-Fichier unique `windwalkers.js` (~7689 lignes) avec **10 modules internes** + classe principale:
+Fichier unique `windwalkers.js` (~6700 lignes) avec **10 modules internes** + classe principale:
 
 | Module | Role |
 |--------|------|
@@ -142,6 +143,36 @@ composer install
 - `tests/bootstrap.php` -- Autoload + mocks BGA
 
 Couverture tres limitee. Pas de tests sur les pouvoirs, le draft, ou le scoring.
+
+## Lint JavaScript
+
+```bash
+# Depuis bga-windwalkers/
+pnpm install
+pnpm lint       # eslint .
+pnpm lint:fix
+```
+
+`eslint.config.js` declare les globales du framework BGA, qui ne sont pas
+des globales navigateur: `dojo`, `define`, `declare`, `ebg`, `bgagame`,
+`gameui`, `g_gamethemeurl`, `_`/`__` (traduction) et **`$`, qui est
+l'alias BGA de `document.getElementById`, pas jQuery**.
+
+Etat: 0 erreur, 28 avertissements. Les avertissements sont des
+redeclarations de `var` dans des branches mutuellement exclusives
+(inoffensif avec le hoisting) et des variables locales inutilisees:
+`no-redeclare` et `no-useless-assignment` sont volontairement en `warn`
+pour que les vraies erreurs restent visibles. Les regles de style ne sont
+pas activees, le diff resterait inexploitable sur 7600 lignes.
+
+L'outillage n'est pas deploye sur BGA: `scripts/deploy-bga-sftp.sh`
+exclut `node_modules` et les dotfiles.
+
+**Piege connu:** ce fichier unique definit tous les modules et la classe
+principale dans des objets litteraux geants. Une cle dupliquee y est
+silencieuse -- la seconde definition ecrase la premiere sans erreur.
+Deux cas ont ete trouves et corriges (`makeChallengeDiceSelectable`,
+`sortDiceInContainer`); `no-dupe-keys` garde desormais ce cas en erreur.
 
 ## Conventions
 
